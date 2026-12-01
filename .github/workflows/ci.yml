@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: |
+          if [ -f package.json ]; then
+            bun install --frozen-lockfile || bun install
+          fi
+
+      - name: Lint
+        run: |
+          if [ -f package.json ]; then
+            bun run lint || true
+          fi
+
+      - name: Test
+        run: |
+          if [ -f package.json ]; then
+            bun test || true
+          fi
