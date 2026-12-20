@@ -22,7 +22,7 @@ jobs:
       - name: Install dependencies
         run: |
           if [ -f package.json ]; then
-            bun install --frozen-lockfile || bun install
+            bun install --ignore-scripts --frozen-lockfile || bun install
           fi
 
       - name: Lint
