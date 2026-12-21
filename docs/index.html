@@ -295,7 +295,7 @@ function draw(){
   cx.fillStyle="rgba(9,11,10,.16)";cx.fillRect(0,0,W,H);
   cx.font=fs+"px "+getComputedStyle(document.body).getPropertyValue("--mono");
   for(var i=0;i<cols.length;i++){
-    var g=glyphs[Math.random()*glyphs.length|0];
+    var g=glyphs[Math.trunc(Math.random()*glyphs.length)];
     cx.fillStyle=Math.random()<.02?"#ff6b6b":"#2f8f59";
     cx.fillText(g,i*fs,cols[i]*fs);
     if(cols[i]*fs>H&&Math.random()>.975)cols[i]=0;
@@ -416,6 +416,7 @@ addEventListener("resize",function(){if((innerWidth<640)!==flows[0].narrow)flows
 
 /* headline scramble */
 var scr=document.getElementById("scr");
+function rnd(n){return crypto.getRandomValues(new Uint32Array(1))[0]%n}
 function scramble(){
   if(still)return;
   var final="Your agent hears CI fail.",chars="!<>-_\\/[]{}=+*^?#01",n=0,total=26;
@@ -423,7 +424,7 @@ function scramble(){
     var out="";
     for(var i=0;i<final.length;i++){
       var done=i<final.length*n/total;
-      out+=final[i]===" "?" ":(done?final[i]:chars[Math.random()*chars.length|0]);
+      out+=final[i]===" "?" ":(done?final[i]:chars[rnd(chars.length)]);
     }
     scr.textContent=out;n++;
     if(n>total){clearInterval(iv);scr.innerHTML='Your agent hears CI <span class="x">fail.</span>'}
