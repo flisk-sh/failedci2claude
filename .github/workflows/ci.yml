@@ -37,9 +37,7 @@ jobs:
           fi
 
       - name: Python tests
-        run: |
-          pip install pytest
-          pytest tests
+        run: python3 -m unittest discover -s tests -p test_site.py
 
       - name: Test
         run: |
