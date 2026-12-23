@@ -36,6 +36,9 @@ jobs:
             bun run lint || true
           fi
 
+      - name: Python tests
+        run: python3 -m unittest discover -s tests -p test_site.py
+
       - name: Test
         run: |
           if [ -f package.json ]; then
