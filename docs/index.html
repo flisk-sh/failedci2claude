@@ -29,8 +29,9 @@
 <meta name="twitter:image" content="https://backtogreen.flisk.si/og.png">
 <meta name="twitter:image:alt" content="backtogreen: your agent hears CI fail">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"backtogreen","url":"https://backtogreen.flisk.si/"},{"@type":"SoftwareSourceCode","name":"backtogreen","description":"A Claude Code Stop hook that tells your session when CI fails on your pull request.","codeRepository":"https://github.com/flisk-sh/failedci2claude","license":"https://opensource.org/licenses/MIT"},{"@type":"Organization","name":"Flisk","url":"https://flisk.sh","sameAs":["https://github.com/flisk-sh"]}]}</script>
+<link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=1">
 <style>
-:root{--bg:#090b0a;--fg:#e8efe9;--dim:#8a968d;--line:#1d2420;--acc:#79f2a8;--acc2:#3fd17f;--bad:#ff6b6b;--card:#0e1210;--mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root{--bg:#090b0a;--fg:#e8efe9;--dim:#8a968d;--line:#1d2420;--acc:#79f2a8;--acc2:#3fd17f;--bad:#ff6b6b;--card:#0e1210;--mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;--sans:"Flisk Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
@@ -38,33 +39,33 @@ a{color:inherit}
 main,nav,footer{position:relative;z-index:1}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 nav{position:sticky;top:0;z-index:5;background:rgba(9,11,10,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;height:52px;font-family:var(--mono);font-size:13px}
+nav .wrap{display:flex;align-items:center;gap:20px;height:52px;font-family:var(--sans);font-size:13px}
 nav .brand{font-weight:700;color:var(--acc);letter-spacing:.02em;margin-right:auto}
 nav a{text-decoration:none;color:var(--dim)}nav a:hover{color:var(--fg)}
 nav .gh{border:1px solid var(--line);padding:5px 10px;border-radius:7px;color:var(--fg)}
 @media(max-width:700px){nav .hide{display:none}}
 .hero{padding:34px 0 26px}
-.eyebrow{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
-h1{font-family:var(--mono);font-size:clamp(32px,5.2vw,58px);line-height:1.04;margin:10px 0 12px;letter-spacing:-.03em;overflow-wrap:anywhere}
+.eyebrow{font-family:var(--sans);font-size:12px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+h1{font-family:var(--sans);font-weight:450;font-size:clamp(32px,5.2vw,58px);line-height:1.04;margin:10px 0 12px;letter-spacing:-.016em;overflow-wrap:anywhere}
 h1 .x{color:var(--acc)}
 .lede{font-size:clamp(15px,1.7vw,18px);color:#c4cfc7;max-width:640px;margin:0 0 18px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{font-family:var(--mono);font-size:14px;padding:11px 18px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;text-decoration:none;transition:.2s}
+.btn{font-family:var(--sans);font-size:14px;padding:11px 18px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;text-decoration:none;transition:.2s}
 .btn.p{background:var(--acc);color:#04130a;border-color:var(--acc);font-weight:700}
 .btn.p:hover{background:#9bffc2;box-shadow:0 0 28px rgba(121,242,168,.35)}
 .btn:not(.p):hover{border-color:var(--dim)}
 .btns{align-items:center}
 .agents{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin-left:auto}
 .agents .wl{display:none}
-.agent{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11.5px;padding:6px 10px;white-space:nowrap;border-radius:999px;border:1px solid var(--line);color:var(--fg);background:rgba(14,18,16,.7)}
+.agent{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:11.5px;padding:6px 10px;white-space:nowrap;border-radius:999px;border:1px solid var(--line);color:var(--fg);background:rgba(14,18,16,.7)}
 .agent svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .agent.on{border-color:var(--acc2);color:var(--acc)}.agent.on svg{fill:var(--acc);stroke:none}
 .agent.soon{color:var(--dim);border-style:dashed}
 .agent i{font-style:normal;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);background:rgba(255,255,255,.06);padding:1px 6px;border-radius:999px}
 @media(max-width:900px){.agents{margin-left:0;width:100%;flex-wrap:wrap}}
 section{padding:90px 0;border-top:1px solid var(--line)}
-.num{font-family:var(--mono);font-size:12px;color:var(--acc);letter-spacing:.14em}
-h2{font-family:var(--mono);font-size:clamp(24px,4vw,40px);line-height:1.12;margin:8px 0 14px;letter-spacing:-.02em}
+.num{font-family:var(--sans);font-size:12px;color:var(--acc);letter-spacing:.14em}
+h2{font-family:var(--sans);font-weight:450;font-size:clamp(24px,4vw,40px);line-height:1.12;margin:8px 0 14px;letter-spacing:-.016em}
 .sub{color:#b3bfb7;max-width:660px;margin:0 0 30px}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
@@ -122,11 +123,11 @@ h2{font-family:var(--mono);font-size:clamp(24px,4vw,40px);line-height:1.12;margi
 @keyframes blink{50%{opacity:0}}
 /* ladder */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.tab{font-family:var(--mono);font-size:13px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--dim);cursor:pointer}
+.tab{font-family:var(--sans);font-size:13px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--dim);cursor:pointer}
 .tab[aria-selected=true]{color:#04130a;background:var(--acc);border-color:var(--acc);font-weight:700}
 .ladder{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .rung{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:13px 16px;border:1px solid var(--line);border-radius:11px;background:var(--card);transition:.35s;opacity:.42}
-.rung b{font-family:var(--mono);color:var(--dim)}
+.rung b{font-family:var(--sans);color:var(--dim)}
 .rung .r{font-family:var(--mono);font-size:12px;color:var(--dim)}
 .rung.on{opacity:1;border-color:var(--acc2);box-shadow:0 0 0 1px rgba(63,209,127,.15),0 10px 30px rgba(63,209,127,.06)}
 .rung.on b{color:var(--acc)}
@@ -136,25 +137,26 @@ h2{font-family:var(--mono);font-size:clamp(24px,4vw,40px);line-height:1.12;margi
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
 .stat{padding:22px}
-.stat .n{font-family:var(--mono);font-size:clamp(34px,5vw,52px);font-weight:700;color:var(--acc);letter-spacing:-.03em}
-.stat .l{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--dim);margin-top:4px}
+.stat .n{font-family:var(--sans);font-size:clamp(34px,5vw,52px);font-weight:700;color:var(--acc);letter-spacing:-.03em}
+.stat .l{font-family:var(--sans);font-size:11px;letter-spacing:.12em;color:var(--dim);margin-top:4px}
 .stat p{margin:8px 0 0;font-size:14px;color:#aab6ae}
 /* compare */
 table{width:100%;border-collapse:collapse;font-size:14.5px}
 th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--dim);font-weight:500}
+th{font-family:var(--sans);font-size:12px;letter-spacing:.1em;color:var(--dim);font-weight:500}
 td:first-child{font-family:var(--mono);color:var(--dim);white-space:nowrap}
 .scroll{overflow-x:auto}
 /* install */
 .code{position:relative;margin-top:12px}
 .code pre{margin:0;padding:18px 90px 18px 18px;font-family:var(--mono);font-size:13.5px;overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
-.copy{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:12px;padding:6px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.copy{position:absolute;top:10px;right:10px;font-family:var(--sans);font-size:12px;padding:6px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
 .copy:hover{border-color:var(--acc)}
 .cmds{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin-top:26px;font-family:var(--mono);font-size:13.5px}
 .cmds code{color:var(--acc)}.cmds span{color:var(--dim)}
-footer{padding:50px 0 70px;border-top:1px solid var(--line);color:var(--dim);font-family:var(--mono);font-size:13px}
+footer{padding:50px 0 70px;border-top:1px solid var(--line);color:var(--dim);font-family:var(--sans);font-size:13px}
 footer .big{color:var(--fg);font-size:18px;margin-bottom:12px}
-#pause{position:fixed;right:16px;bottom:16px;z-index:9;font-family:var(--mono);font-size:12px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(14,18,16,.9);color:var(--dim);cursor:pointer}
+footer .priv{margin:14px 0 0;font-size:12.5px;color:var(--dim)}
+#pause{position:fixed;right:16px;bottom:16px;z-index:9;font-family:var(--sans);font-size:12px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(14,18,16,.9);color:var(--dim);cursor:pointer}
 #pause:hover{color:var(--fg)}
 @media(max-width:640px){
   .hero{padding:44px 0 40px}
@@ -274,6 +276,7 @@ footer .big{color:var(--fg);font-size:18px;margin-bottom:12px}
 <footer><div class="wrap">
   <div class="big">The best CI failure is the one you did not have to forward.</div>
   <a href="https://github.com/flisk-sh/failedci2claude">GitHub: failedci2claude</a> · MIT licensed · works with Claude Code
+  <p class="priv">The typeface Flisk Sans loads from GitHub (raw.githubusercontent.com, stylesheet from flisk.si), so GitHub receives your IP address.</p>
 </div></footer>
 
 <button id="pause" aria-pressed="false">❚❚ Pause motion</button>

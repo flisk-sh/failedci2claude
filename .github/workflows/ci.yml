@@ -36,6 +36,11 @@ jobs:
             bun run lint || true
           fi
 
+      - name: Python tests
+        run: |
+          pip install pytest
+          pytest tests
+
       - name: Test
         run: |
           if [ -f package.json ]; then
