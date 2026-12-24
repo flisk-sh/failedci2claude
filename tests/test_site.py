@@ -43,3 +43,6 @@ class Site(unittest.TestCase):
     def test_footer_tells_visitors_github_gets_their_ip_for_the_font(self):
         assert "Flisk Sans loads from GitHub (raw.githubusercontent.com, stylesheet from flisk.si)" in PAGE
 
+
+    def test_page_loads_the_shared_flisk_header_once(self):
+        assert PAGE.count('<script src="https://flisk.si/assets/bar.js" defer></script>') == 1
