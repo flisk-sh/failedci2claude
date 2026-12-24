@@ -23,7 +23,7 @@ mkdir -p "$SKILL_DIR"
 if [ -f "$SKILL_SRC" ]; then
   cp "$SKILL_SRC" "$SKILL_DIR/SKILL.md"
 else
-  curl -fsSL "${FAILEDCI_RAW_SKILL:-https://raw.githubusercontent.com/flisk-sh/failedci2claude/main/skills/backtogreen/SKILL.md}" -o "$SKILL_DIR/SKILL.md"
+  curl --proto =https -fsSL "${FAILEDCI_RAW_SKILL:-https://raw.githubusercontent.com/flisk-sh/failedci2claude/main/skills/backtogreen/SKILL.md}" -o "$SKILL_DIR/SKILL.md"
 fi
 
 python3 - "$SETTINGS" <<'PY'
