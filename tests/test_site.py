@@ -16,6 +16,9 @@ class Site(unittest.TestCase):
         assert PAGE.count(FONT_LINK) == 1
         assert PAGE.index(FONT_LINK) < PAGE.index("<style>")
 
+    def test_title_names_flisk(self):
+        assert re.search(r"<title>[^<]*Flisk", PAGE)
+
     def test_text_stack_starts_with_flisk_sans(self):
         assert re.search(r'--sans:"Flisk Sans",', PAGE)
         assert "--sans:system-ui" not in PAGE
